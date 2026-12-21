@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>跨年倒计时</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 24px;
+      color: #f4f6fb; background: radial-gradient(ellipse at 50% 42%, #17213a 0, #0d1220 43%, #080b14 78%);
+    }
+    main { width: min(100%, 560px); text-align: center; }
+    .eyebrow { color: #9daac4; font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { margin: 18px 0 8px; font-size: clamp(2rem, 9vw, 4rem); font-weight: 600; letter-spacing: .04em; }
+    .year { color: #a9bbff; }
+    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 3vw, 16px); margin-top: 38px; }
+    .unit { padding: 18px 6px; border: 1px solid #ffffff14; border-radius: 16px; background: #ffffff08; }
+    .value { display: block; font-size: clamp(1.7rem, 8vw, 3rem); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .label { display: block; margin-top: 8px; color: #9daac4; font-size: .8rem; }
+    footer { margin-top: 26px; color: #77829a; font-size: .78rem; }
+    @media (max-width: 360px) { body { padding: 16px; } .unit { padding: 14px 3px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">A new year is around the corner</div>
+    <h1>跨年倒计时</h1>
+    <div class="year" id="year"></div>
+    <section class="timer" aria-label="距离新年还有">
+      <div class="unit"><span class="value" id="days">--</span><span class="label">天</span></div>
+      <div class="unit"><span class="value" id="hours">--</span><span class="label">时</span></div>
+      <div class="unit"><span class="value" id="minutes">--</span><span class="label">分</span></div>
+      <div class="unit"><span class="value" id="seconds">--</span><span class="label">秒</span></div>
+    </section>
+    <footer>按设备本地时间计算</footer>
+  </main>
+  <script>
+    const year = new Date().getFullYear() + 1;
+    const target = new Date(year, 0, 1, 0, 0, 0);
+    document.getElementById('year').textContent = year;
+    const pad = value => String(value).padStart(2, '0');
+    function update() {
+      const remaining = Math.max(0, target - new Date());
+      const seconds = Math.floor(remaining / 1000);
+      document.getElementById('days').textContent = Math.floor(seconds / 86400);
+      document.getElementById('hours').textContent = pad(Math.floor(seconds % 86400 / 3600));
+      document.getElementById('minutes').textContent = pad(Math.floor(seconds % 3600 / 60));
+      document.getElementById('seconds').textContent = pad(seconds % 60);
+    }
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
